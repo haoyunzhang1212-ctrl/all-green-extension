@@ -8,6 +8,7 @@
 
 </p>
 
+<img width="2730" height="1566" alt="image" src="https://github.com/user-attachments/assets/3c8bf5f0-88bb-475a-9229-fff97341adff" />
 
 
 <p align="center">
@@ -211,4 +212,5 @@ Instead of aggressively modifying `background-color`, All Green uses the \*\*CSS
 &nbsp; Enjoy your green browsing experience! 🌿
 
 </p>
+
 
