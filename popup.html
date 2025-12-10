@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>All Green</title>
+  <style>
+    /* === 全局重置 === */
+    body {
+      /* 宽度稍微收窄，显得更精致 */
+      width: 220px; 
+      /* 去掉灰背景，直接用纯白或极淡的绿 */
+      background-color: #ffffff; 
+      margin: 0;
+      padding: 30px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      /* 禁止选择文字，更像App */
+      user-select: none; 
+    }
+
+    /* === 图标区域 === */
+    .icon-box {
+      width: 56px;
+      height: 56px;
+      /* 极淡的圆形底衬，几乎看不见，但增加质感 */
+      background: #F1F8F1; 
+      border-radius: 50%;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .icon-box img {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    /* === 标题 === */
+    h3 {
+      margin: 0 0 20px 0; /* 增加一点下间距 */
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      letter-spacing: 0.5px;
+    }
+
+    /* === 极简开关 === */
+    .switch-container {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 30px;
+      margin-bottom: 12px;
+    }
+    
+    .switch-container input { opacity: 0; width: 0; height: 0; }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #E0E0E0; /* 默认浅灰 */
+      transition: .3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      border-radius: 30px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* 微弱投影 */
+    }
+    
+    /* 开启后的颜色：使用清新的护眼绿 */
+    input:checked + .slider {
+      background-color: #88BC88; 
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    /* === 状态文字 === */
+    .status-text {
+      font-size: 12px;
+      color: #999;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="icon-box">
+    <img src="icon.svg" alt="Icon">
+  </div>
+
+  <h3>护眼模式</h3>
+
+  <label class="switch-container">
+    <input type="checkbox" id="toggleGreen">
+    <span class="slider"></span>
+  </label>
+
+  <div class="status-text" id="statusText">...</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

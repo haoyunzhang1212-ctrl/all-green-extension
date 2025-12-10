@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "All Green - 护眼模式",
+  "version": "2.1",
+  "description": "一键开启/关闭网页护眼豆沙绿模式。",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+        // 浏览器会自动把 SVG 缩放到它需要的大小
+        "16": "icon.svg",
+        "48": "icon.svg",
+        "128": "icon.svg"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
